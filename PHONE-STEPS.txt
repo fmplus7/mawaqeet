@@ -1,9 +1,7 @@
 تحديث المعاينة (من الجوال)
 ===========================
-1) نزّل mawaqeet-phone-deploy.zip وافتحه في تطبيق «الملفات».
-2) افتح github.com/fmplus7/mawaqeet ← Add file ← Upload files.
-3) اختر كل الملفات التسعة (يستبدل الموجود بنفس الاسم) ← Commit changes.
-4) في Netlify: Deploys ← Trigger deploy ← Clear cache and deploy site.
-   انتظر حتى تظهر Published (أطول قليلاً لأنه ينزّل المصحف).
-5) افتح الرابط في نافذة خاصة (Private) أول مرة كي لا تظهر نسخة قديمة مخزّنة.
-6) إن ظهر شريط أحمر في أعلى الصفحة فصوّره وأرسله لي.
+1) افتح الملف المضغوط في تطبيق «الملفات».
+2) github.com/fmplus7/mawaqeet ← Add file ← Upload files ← اختر كل الملفات ← Commit changes.
+3) Netlify ← Deploys ← Trigger deploy ← Clear cache and deploy site (ضروري لإعادة بناء المصحف).
+4) افتح الرابط في نافذة خاصة أول مرة.
+5) إن ظهر شريط أحمر أعلى الصفحة فصوّره وأرسله.

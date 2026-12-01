@@ -92,7 +92,7 @@ export async function buildQuran() {
       const [s, a] = v.verse_key.split(':').map(Number);
       const ws = v.words;
       if (!ws.length || ws[0].line_number == null || !ws[0].code_v1) throw new Error(`صفحة ${p}: حقول code_v1/line_number غير موجودة في استجابة API`);
-      for (const w of ws) { if (!lines.has(w.line_number)) lines.set(w.line_number, [w.line_number]); lines.get(w.line_number).push(w.code_v1); }
+      for (const w of ws) { if (!lines.has(w.line_number)) lines.set(w.line_number, [w.line_number]); lines.get(w.line_number).push(w.char_type_name === 'end' ? [w.code_v1] : w.code_v1); }
       if (a === 1) starts.push([ws[0].line_number, s]);
       const plain = text[v.verse_key] || ws.filter(w => w.char_type_name !== 'end').map(w => w.text_uthmani).join(' ');
       verses.push([s, a, (ws[0].page_number || p), plain]);
