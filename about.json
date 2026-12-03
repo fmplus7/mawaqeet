@@ -1,0 +1,21 @@
+{
+  "name": "جمعية عيون طيبة الخيرية",
+  "tagline": "",
+  "license": "",
+  "about": "",
+  "bank": [ { "bank": "", "name": "", "iban": "", "account": "" } ],
+  "phones": [ { "label": "", "number": "", "whatsapp": false } ],
+  "addresses": [ { "label": "", "text": "", "map": "" } ],
+  "links": [ { "label": "", "url": "" } ],
+  "email": "",
+  "social": [
+    { "type": "x", "url": "" },
+    { "type": "instagram", "url": "" },
+    { "type": "snapchat", "url": "" },
+    { "type": "tiktok", "url": "" },
+    { "type": "youtube", "url": "" },
+    { "type": "telegram", "url": "" },
+    { "type": "facebook", "url": "" },
+    { "type": "whatsapp", "url": "" }
+  ]
+}

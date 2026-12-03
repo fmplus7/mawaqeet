@@ -83,26 +83,27 @@ export async function buildQuran() {
   const chj = await (await get('https://api.quran.com/api/v4/chapters?language=ar')).json();
   const chapters = chj.chapters.map(c => [c.id, c.name_arabic, c.verses_count, c.pages ? c.pages[0] : 0, c.revelation_place, (c.bismillah_pre ?? (c.id !== 1 && c.id !== 9)) ? 1 : 0]);
 
-  console.log('⏳ تنزيل صفحات مصحف المدينة (604 صفحة، حروف خطوط المجمع QCF)…');
-  const pages = [null], juz = [], verses = []; let curJuz = 0;
+  console.log('⏳ تنزيل صفحات مصحف المدينة (604 صفحة، خطوط QCF V2)…');
+  const pages = [null], juz = [], verses = []; let curJuz = 0, lastRub = 0;
   for (let p = 1; p <= 604; p++) {
-    const j = await (await get(`https://api.quran.com/api/v4/verses/by_page/${p}?words=true&word_fields=code_v1,line_number,text_uthmani&fields=verse_key&per_page=50`)).json();
-    const lines = new Map(), starts = [];
+    const j = await (await get(`https://api.quran.com/api/v4/verses/by_page/${p}?words=true&word_fields=code_v2,line_number,page_number,text_uthmani&mushaf=1&fields=verse_key&per_page=50`)).json();
+    const lines = new Map(), starts = [], rubs = [];
     for (const v of j.verses) {
       const [s, a] = v.verse_key.split(':').map(Number);
       const ws = v.words;
-      if (!ws.length || ws[0].line_number == null || !ws[0].code_v1) throw new Error(`صفحة ${p}: حقول code_v1/line_number غير موجودة في استجابة API`);
-      for (const w of ws) { if (!lines.has(w.line_number)) lines.set(w.line_number, [w.line_number]); lines.get(w.line_number).push(w.char_type_name === 'end' ? [w.code_v1] : w.code_v1); }
+      if (!ws.length || ws[0].line_number == null || !ws[0].code_v2) throw new Error(`صفحة ${p}: حقول code_v2/line_number غير موجودة في استجابة API`);
+      for (const w of ws) { if (!lines.has(w.line_number)) lines.set(w.line_number, [w.line_number, s]); lines.get(w.line_number).push(w.char_type_name === 'end' ? a : w.code_v2); }
       if (a === 1) starts.push([ws[0].line_number, s]);
+      if (v.rub_el_hizb_number && v.rub_el_hizb_number !== lastRub) { lastRub = v.rub_el_hizb_number; rubs.push([ws[0].line_number, lastRub]); }
       const plain = text[v.verse_key] || ws.filter(w => w.char_type_name !== 'end').map(w => w.text_uthmani).join(' ');
       verses.push([s, a, (ws[0].page_number || p), plain]);
       if (v.juz_number && v.juz_number !== curJuz) { curJuz = v.juz_number; juz[curJuz - 1] = p; }
     }
-    pages.push([[...lines.values()].sort((x, y) => x[0] - y[0]), starts]);
+    pages.push([[...lines.values()].sort((x, y) => x[0] - y[0]), starts, rubs]);
     if (p % 50 === 0) console.log(`   ${p}/604`);
     await sleep(120);
   }
-  const q = { v: 2, basmala: text['1:1'], chapters, juz, pages, verses };
+  const q = { v: 3, basmala: text['1:1'], chapters, juz, pages, verses };
   await writeFile(`${OUT}/data/quran.json`, JSON.stringify(q));
   console.log('✅ quran.json');
 }
@@ -128,7 +129,7 @@ export async function copyAssets() {
 }
 
 export async function copyStatic() {
-  for (const f of ['index.html', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'])
+  for (const f of ['index.html', 'sw.js', 'manifest.webmanifest', 'about.json', 'icon-192.png', 'icon-512.png'])
     if (existsSync(f)) await copyFile(f, `${OUT}/${f}`); else console.warn('⚠️ ملف ناقص:', f);
   console.log('✅ ملفات الموقع');
 }
