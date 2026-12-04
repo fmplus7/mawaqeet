@@ -246,6 +246,11 @@ h1{font-weight:800;letter-spacing:-.2px}.hb{font-weight:600}
 .ph{padding:18px;border-radius:20px;border:1.5px dashed var(--line);color:var(--mute);text-align:center;font-size:13.5px;margin-bottom:10px}
 .soc{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:6px 0 14px}.soc a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--text)}.soc i{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font:800 15px Cairo,sans-serif;font-style:normal;box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}.soc small{font-size:12px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 20px;border-radius:20px;font-size:13.5px;z-index:99;animation:fadein .2s}
+
+.mp .sb .qn{position:relative;line-height:1;color:#17402f;font-size:30px}
+.mp .ln.b4{width:max-content;margin:2px auto;gap:.08em;justify-content:center;font-size:26px}
+.mp .fancy .nm .qn{color:#17402f}
+.mp .ln i.rub,.mp .ln s{font-style:normal}
 </style>
 </head>
 <body>
@@ -380,7 +385,7 @@ function setsheet(){const sw=(a,on)=>`<button class="sw ${on?'on':''}" data-a="$
   ${mdesc()}<h4>وقت العصر</h4><div class="seg"><button class="${st.asr==='s'?'on':''}" data-a="seta" data-v="s">الجمهور (الشافعي)</button><button class="${st.asr==='h'?'on':''}" data-a="seta" data-v="h">الحنفي</button></div>
   ${adjUI()}<div class="row2"><span>تعديل التاريخ الهجري</span><span class="step"><button data-a="hoff" data-v="-1">−</button><b>${st.hoff>0?'+':''}${st.hoff}</b><button data-a="hoff" data-v="1">+</button></span></div>
   <div class="row2"><span>تنبيهات الأذان${NATIVE?'':' (في تطبيق الجوال)'}</span>${sw('notif',st.notif)}</div>
-  <div class="cred">المصحف: رواية حفص عن عاصم، مصحف المدينة (نسخة تجريبية؛ للنشر يلزم إذن مجمع الملك فهد). خطوط الصفحات وأسماء السور: Quran Foundation. بيانات الصفحات: Quran.com API. المدن: GeoNames (CC BY 4.0). الحساب: adhan-js (MIT).</div>
+  <div class="cred">المصحف: رواية حفص عن عاصم، مصحف المدينة (نسخة تجريبية؛ للنشر يلزم إذن مجمع الملك فهد). خطوط QCF4 لمصحف المدينة ١٤٤١هـ (مجمع الملك فهد، إصدار Ahmad ElGharib) عبر مستودع quran-qcf4. بيانات الصفحات: Quran.com API. المدن: GeoNames (CC BY 4.0). الحساب: adhan-js (MIT).</div>
   <button class="cp on" style="width:100%;margin-top:14px;padding:13px" data-a="close">تم</button></div></div>`}
 function qsheet(){const t=st.qt,tabs=[['s','السور'],['j','الأجزاء'],['b','العلامات'],['r','بحث']];let b='';
   if(t==='s')b=Q.chapters.map(c=>`<button class="li" data-a="qgo" data-v="${c[3]}"><span class="no">${arn(c[0])}</span><span class="nmx"><b>${c[1]}</b><small>${c[4]==='makkah'?'مكية':'مدنية'} · ${arn(c[2])} آية</small></span><span class="pg">ص ${arn(c[3])}</span></button>`).join('');
@@ -388,13 +393,36 @@ function qsheet(){const t=st.qt,tabs=[['s','السور'],['j','الأجزاء'],
   else if(t==='b')b=st.bm.length?[...st.bm].sort((x,y)=>x-y).map(p=>`<button class="li" data-a="qgo" data-v="${p}"><span class="no">${svg('<path d="M6 3h12v18l-6-4-6 4z"/>')}</span><span class="nmx"><b>صفحة ${arn(p)}</b></span></button>`).join(''):'<p class="mut">لا علامات بعد. اضغط أيقونة العلامة أثناء القراءة.</p>';
   else{const n=nrm(st.qq);b=`<input class="srch" id="qs" placeholder="ابحث في القرآن (بدون تشكيل)…" value="${st.qq.replace(/"/g,'&quot;')}" autocomplete="off">`+(n.length>=2?V.filter(v=>v.t.includes(n)).slice(0,40).map(v=>`<button class="li" data-a="qgo" data-v="${v.p}"><span class="nmx"><div class="vr">${v.r.slice(0,110)}</div><small>${Q.chapters[v.s-1][1]} · آية ${arn(v.a)} · ص ${arn(v.p)}</small></span></button>`).join('')||'<p class="mut">لا نتائج</p>':'')}
   return `<div class="sheet" data-a="close"><div><b style="font-size:19px">فهرس المصحف</b><div class="stabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-a="qt" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${b}</div></div>`}
-function qbody(){return Q.v===3?qbody3():Q.v===2?qbody2():qbody1()}
+const Q4={},Q4E={},F4={},F4OK={},Q4B='https://cdn.jsdelivr.net/gh/MohamadHajjRabee/quran-qcf4@main/';
+function q4redraw(){if(st.tab==='quran'&&!st.sub&&document.getElementById('mp'))qfill()}
+function q4font(n){if(F4[n])return;F4[n]=1;const f=new FontFace(n,`url(${Q4B}fonts-woff2/${n==='QCF4_QBSML'?n:n+'_W'}.woff2)`);f.display='block';f.load().then(()=>{document.fonts.add(f);F4OK[n]=1;q4redraw()}).catch(()=>{F4OK[n]=-1;q4redraw()})}
+function q4load(p){if(p<1||p>604||Q4[p]||Q4E[p]!==undefined)return;Q4E[p]='l';const n=pad3(p),U=[`${Q4B}pages/${n}.json`,`https://raw.githubusercontent.com/MohamadHajjRabee/quran-qcf4/main/pages/${n}.json`];const t=i=>{if(i>=U.length){Q4E[p]=1;return q4redraw()}fetch(U[i]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{Q4[p]=j;Q4E[p]=0;q4redraw()}).catch(()=>t(i+1))};t(0)}
+function qbody4(){const p=st.qp,ch=[...Q.chapters].filter(c=>c[3]<=p).pop(),juz=Q.juz.filter(j=>j<=p).length||1;
+  q4load(p);q4load(p+1);qmisc();
+  const hd=`<div class="hd"><span>الجزء ${JZ[juz-1]||arn(juz)}</span>${QTL()}<span>${ch?'سورة '+ch[1]:''}</span></div>`,ft=`<div class="pf">${arn(p)}</div>`,ld=hd+'<div id="pg"><p class="mut" style="padding:80px 0">جارٍ تحميل الصفحة…</p></div>'+ft;
+  if(Q4E[p]===1)return null;const d=Q4[p];if(!d)return ld;
+  const fs=new Set();d.lines.forEach(L=>L.words.forEach(w=>fs.add(w.font)));fs.forEach(q4font);
+  if([...fs].some(f=>F4OK[f]===-1))return null;if(![...fs].every(f=>F4OK[f]===1))return ld;
+  const RB=(Q.v===3&&Q.pages[p]&&Q.pages[p][2])||[];let qi=0;
+  const sp=w=>`<span style="font-family:'${w.font}'">${w.char}</span>`,
+  row=L=>{const ws=L.words,hw=ws.find(w=>w.type==='surah_header');
+    if(hw)return `<div class="sb">${SBSVG}<span class="qn" style="font-family:'${hw.font}'">${hw.char}</span></div>`;
+    if(ws.every(w=>w.type==='bismillah'))return `<div class="ln c b4">${ws.map(sp).join('')}</div>`;
+    const hasQ=ws.some(w=>w.type==='quarter'),rb=hasQ?RB[qi++]:0;
+    return `<div class="ln${ws.length<4?' c':''}">${ws.map(sp).join('')}${hasQ?`<i class="rub">${RUBSVG}${rb?`<b>${rubLabel(rb)}</b>`:''}</i>`:''}</div>`};
+  if(p<=2){const hw=d.lines.map(L=>L.words.find(w=>w.type==='surah_header')).find(Boolean),rest=d.lines.filter(L=>!L.words.some(w=>w.type==='surah_header'));
+    return hd+`<div class="fancy${p===2?' m':''}">${fancyBG()}<div class="nm">${hw?`<span class="qn" style="font-family:'${hw.font}'">${hw.char}</span>`:''}</div><div class="txt">${rest.map(row).join('')}</div></div>`+ft}
+  return hd+`<div id="pg">${d.lines.map(row).join('')}</div>`+ft}
+function qbody(){const r=qbody4();if(r)return r;return Q.v===3?qbody3():Q.v===2?qbody2():qbody1()}
 function qbody1(){const p=st.qp,pg=Q.pages[p],ch=[...Q.chapters].filter(c=>c[3]<=p).pop(),juz=Q.juz.filter(j=>j<=p).length||1,hd={},bs={},lines={};
   pg[1].forEach(([ln,n])=>{const c=Q.chapters[n-1];hd[ln-(c[5]?2:1)]=c[1];if(c[5])bs[ln-1]=1});pg[0].forEach(L=>lines[L[0]]=L);let h='';
   for(let ln=1;ln<=15;ln++){const L=lines[ln];if(L){const it=L.slice(1);h+=`<div class="ln${it.filter(x=>typeof x==='string').length<3?' c':''}">${it.map(x=>typeof x==='number'?`<s>${arn(x)}</s>`:`<span>${x}</span>`).join('')}</div>`}else if(hd[ln]!==undefined)h+=`<div class="ban">سُورَةُ ${hd[ln]}</div>`;else if(bs[ln])h+=`<div class="bsm">${Q.basmala}</div>`}
   return `<div class="hd"><span>${ch?'سورة '+ch[1]:''}</span><span>الجزء ${arn(juz)}</span></div><div id="pg">${h}</div><div class="pf">${arn(p)}</div>`}
-function fit(){const m=document.getElementById('mp'),g=document.getElementById('pg');if(!m)return;if(!g){m.style.setProperty('--qs',st.qf);return}m.style.setProperty('--fs','24px');g.classList.add('meas');let mx=0;g.querySelectorAll('.ln:not(.c)').forEach(l=>mx=Math.max(mx,l.offsetWidth));g.classList.remove('meas');if(mx>0){const r=(g.clientWidth-16)/mx;m.style.setProperty('--fs',Math.min(32,24*Math.min(1.35,r*.985))+'px')}m.style.setProperty('--qs',st.qf)}
-const JZ=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
+function fit(){const m=document.getElementById('mp'),g=document.getElementById('pg'),fz=m&&m.querySelector('.fancy');if(!m)return;
+  if(g){m.style.setProperty('--fs','24px');g.classList.add('meas');let mx=0;g.querySelectorAll('.ln:not(.c)').forEach(l=>mx=Math.max(mx,l.offsetWidth));g.classList.remove('meas');if(mx>0){const r=(g.clientWidth-16)/mx;m.style.setProperty('--fs',Math.min(32,24*Math.min(1.35,r*.985))+'px')}}
+  m.style.setProperty('--qs',st.qf);const W=(g||fz||m).clientWidth;
+  m.querySelectorAll('.qn').forEach(e=>{e.style.fontSize='30px';const w=e.getBoundingClientRect().width,t=W*(fz?.42:.56);if(w>0)e.style.fontSize=Math.min(56,30*t/w)+'px'});
+  m.querySelectorAll('.b4').forEach(e=>{e.style.fontSize='26px';const w=e.offsetWidth,t=W*(fz?.5:.62);if(w>0)e.style.fontSize=Math.min(60,26*t/w)+'px'})}const JZ=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
 const QTL=()=>`<span class="tl"><button id="qb" class="qt" data-a="qbm" aria-label="علامة">${svg('M6 3h12v18')}</button><button class="qt" data-a="sheet" data-v="qi" aria-label="الفهرس">${svg('M8 6h13')}</button><button class="qt" data-a="qth" aria-label="وضع القراءة">${svg('M20 14.5A8')}</button></span>`;
 const FOK={},FE={},FL={};
 function qfont(p){if(p<1||p>604||FL[p])return;FL[p]=1;const n=String(p).padStart(3,'0'),v3=Q&&Q.v===3,nm=v3?'p'+p+'-v2':'QCF'+p,
