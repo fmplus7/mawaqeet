@@ -264,7 +264,13 @@ h1{font-weight:800;letter-spacing:-.2px}.hb{font-weight:600}
 
 .mis{position:relative;max-width:340px;margin:6px auto 0;border-radius:30px;background:radial-gradient(90% 70% at 50% 38%,#215f4d,#0b2e25 70%,#051c16);border:1px solid rgba(217,172,60,.55);box-shadow:inset 0 0 0 5px #0b2e25,inset 0 0 0 6px rgba(217,172,60,.35),0 24px 44px -26px rgba(0,0,0,.7);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .mis svg{display:block;width:100%;height:auto}.mis:active{filter:brightness(1.08)}
-.mcn{position:absolute;left:50%;top:64%;transform:translate(-50%,-50%);text-align:center;color:#f5eedb;pointer-events:none}.mcn b{display:block;font-size:70px;font-weight:300;line-height:1;text-shadow:0 4px 18px rgba(0,0,0,.55)}.mcn small{opacity:.75;font-size:13px}
+.mcn{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);text-align:center;color:#f5eedb;pointer-events:none}.mcn b{display:block;font-size:70px;font-weight:300;line-height:1;text-shadow:0 4px 18px rgba(0,0,0,.55)}.mcn small{opacity:.75;font-size:13px}
+
+.mp .fancy{background:none!important;position:relative}.mp .fancy::before{content:"";position:absolute;inset:0;background:var(--frm) center/100% 100% no-repeat}
+.mp.n .fancy::before{filter:invert(1) hue-rotate(180deg) brightness(.82) saturate(.9)}
+.mp.n .sb::before{filter:invert(1) hue-rotate(180deg) brightness(.85) saturate(.9);mix-blend-mode:normal}
+.mp.n .sb .qn,.mp.n .sb .snf,.mp.n .fancy .nm .qn,.mp.n .fancy .nm .snf{color:#f0d891}
+.mp.n .fancy .ln,.mp.n .fancy .bsm{color:#efe7d2}
 </style>
 </head>
 <body>
@@ -665,7 +671,7 @@ function times(){const c=calc(),{now}=c,dd=civil(st.doff),t=day(dd),nx=c.nx;let 
 function tasbih(){const k=st.td,gl=DHK[k][1],n=st.tc[k]||0,tot=Object.values(st.tc).reduce((a,b)=>a+b,0),shown=n&&n%gl===0?gl:n%gl;
   return `${bar()}<button class="back" data-a="sub" data-v="">‹ رجوع</button><h1>المسبحة</h1><p class="sub" id="tsub">الإجمالي ${tot} · الجولات ${Math.floor(n/gl)}</p>
   <div class="dks">${DHK.map((d,i)=>`<button class="${i===k?'on':''}" data-a="tdk" data-v="${i}">${d[0]}</button>`).join('')}</div><div class="dkt">${DHK[k][0]}</div>
-  <div class="mis" data-a="mtap"><svg id="msv" viewBox="0 0 320 420"></svg><div class="mcn" id="mcn"><b>${shown}</b><small>الهدف ${gl}</small></div></div>
+  <div class="mis" data-a="mtap"><svg id="msv" viewBox="0 0 320 440"></svg><div class="mcn" id="mcn"><b>${shown}</b><small>الهدف ${gl}</small></div></div>
   <div class="sws" style="justify-content:center;margin-top:14px">${Object.keys(MATS).map(m=>`<button class="swc ${st.mat===m?'on':''}" data-a="mat" data-v="${m}" style="--c1:${MATS[m].b};--c2:${MATS[m].l}"><i></i>${MATS[m].n}</button>`).join('')}</div>
   <p class="mut">اضغط على المسبحة لتمرير خرزة</p><div style="text-align:center;margin-top:6px"><button class="cp" data-a="treset">تصفير هذا الذكر</button></div>`}
 const MATS={eb:{n:'آبنوس',l:'#7a706a',b:'#221e1c',d:'#050404'},am:{n:'عنبر',l:'#ffe2a6',b:'#d68a1a',d:'#6a3604'},em:{n:'زمرد',l:'#92f2c8',b:'#16895c',d:'#052e1e'},pr:{n:'لؤلؤ',l:'#ffffff',b:'#efe8dc',d:'#a39c8d'},wd:{n:'كوكا',l:'#ebc08c',b:'#a8713a',d:'#52320f'}};
@@ -682,7 +688,7 @@ function misInit(){const sv=document.getElementById('msv');if(!sv)return;if(!MIS
   const tassel=`<path d="M160 128 C160 92 160 70 142 60 C128 52 118 56 118 70" stroke="${m.d}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M160 128 C160 92 160 70 142 60 C128 52 118 56 118 70" stroke="${GOLD.b}" stroke-width="1.2" fill="none" opacity=".8"/>${th}<rect x="108" y="68" width="20" height="20" rx="5" fill="url(#gl)" stroke="${GOLD.d}" stroke-width=".8"/><rect x="110" y="84" width="16" height="4" rx="2" fill="${GOLD.d}" opacity=".5"/>`;
   let beads='';for(let i=0;i<N;i++){const gd=i%11===5;beads+=`<g id="b${i}">${gd?mbead('bg',r*.92,GOLD.d):mbead('bm',r,m.d)}</g>`}
   const imam=`<g transform="translate(160 140)"><rect x="-6" y="-26" width="12" height="9" rx="2" fill="url(#gl)" stroke="${GOLD.d}" stroke-width=".7"/><ellipse cx="1.4" cy="2.6" rx="${(r*1.2+.8).toFixed(1)}" ry="${(r*1.75+.8).toFixed(1)}" fill="#000" opacity=".3"/><ellipse rx="${(r*1.2).toFixed(1)}" ry="${(r*1.75).toFixed(1)}" fill="url(#bm)" stroke="${m.d}" stroke-width=".7"/><rect x="${(-r*1.2-1).toFixed(1)}" y="${(-r*1.75+4).toFixed(1)}" width="${(r*2.4+2).toFixed(1)}" height="3.4" rx="1.4" fill="url(#gl)"/><rect x="${(-r*1.2-1).toFixed(1)}" y="${(r*1.75-8).toFixed(1)}" width="${(r*2.4+2).toFixed(1)}" height="3.4" rx="1.4" fill="url(#gl)"/><ellipse cx="${(-r*.4).toFixed(1)}" cy="${(-r*.7).toFixed(1)}" rx="${(r*.34).toFixed(1)}" ry="${(r*.7).toFixed(1)}" fill="#fff" opacity=".4"/></g>`;
-  const mk=`<circle cx="160" cy="396" r="${(r+5).toFixed(1)}" fill="none" stroke="#f0d891" stroke-width="1.6" opacity=".7"/><path d="M148 414l12-9 12 9" fill="none" stroke="#f0d891" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`;
+  const mk=`<path d="M151 437L160 424L169 437Z" fill="#f0d891" opacity=".9"/><path d="M146 437h28" stroke="#f0d891" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>`;
   sv.innerHTML=defs+tassel+`<g id="mb">${beads}</g>`+imam+mk;MIS.cur=MIS.tar=st.tc[st.td]||0;misPlace(MIS.cur)}
 
 </script>
