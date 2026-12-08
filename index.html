@@ -271,6 +271,15 @@ h1{font-weight:800;letter-spacing:-.2px}.hb{font-weight:600}
 .mp.n .sb::before{filter:invert(1) hue-rotate(180deg) brightness(.85) saturate(.9);mix-blend-mode:normal}
 .mp.n .sb .qn,.mp.n .sb .snf,.mp.n .fancy .nm .qn,.mp.n .fancy .nm .snf{color:#f0d891}
 .mp.n .fancy .ln,.mp.n .fancy .bsm{color:#efe7d2}
+
+.nav button{font-size:10px;padding:7px 0;gap:2px;min-width:0}.nav button svg.i{width:21px;height:21px}.nav .home .mk{width:56px;height:56px}.nav .home{margin-top:-26px}.nav{padding:5px 4px}
+.th{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 6px}.th b{font-size:17px;font-weight:800}.th small{color:var(--mute);font-size:11.5px}.th .back{margin:0;font-size:13px}
+.dks.sm{gap:6px;padding:0 0 6px;margin:0 -4px 2px}.dks.sm button{padding:6px 12px;font-size:12px}
+.dkt.sm{font-size:24px;margin:2px 0 4px;line-height:1.5}
+.mis.sm{max-width:290px;margin:2px auto 0;border-radius:26px}.mis.sm .mcn b{font-size:56px}.mis.sm .mcn small{font-size:11.5px}
+.sws.sm{justify-content:center;gap:5px;flex-wrap:nowrap;margin:10px 0 6px}.sws.sm .swc{padding:5px 8px 5px 7px;font-size:11px;gap:5px;border-width:1px}.sws.sm .swc i{width:15px;height:15px}
+.tfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mute);font-size:12px;margin:2px 4px}.tfoot .cp{padding:6px 14px;font-size:12px}
+.mp #pg{padding:8px 32px 8px 8px}.mp .rub{right:-27px;width:30px}.mp .rub b{font-size:6.5px;line-height:1.3;padding:1px 0}
 </style>
 </head>
 <body>
@@ -423,7 +432,7 @@ function qbody4(){const p=st.qp,ch=[...Q.chapters].filter(c=>c[3]<=p).pop(),juz=
   if(Q4E[p]===1)return null;const d=Q4[p];if(!d)return ld;
   const fs=new Set();d.lines.forEach(L=>L.words.forEach(w=>fs.add(w.font)));fs.forEach(q4font);
   if([...fs].some(f=>F4OK[f]===-1))return null;if(![...fs].every(f=>F4OK[f]===1))return ld;
-  const RB=(Q.v===3&&Q.pages[p]&&Q.pages[p][2])||[];let qi=0;
+  const nq=d.lines.reduce((a,L)=>a+L.words.filter(w=>w.type==='quarter').length,0),RB0=(Q.v===3&&Q.pages[p]&&Q.pages[p][2])||[],RB=RB0.length===nq?RB0.map(x=>x[1]):[];let qi=0;
   const sp=w=>`<span style="font-family:'${w.font}'">${w.char}</span>`,
   row=L=>{const ws=L.words,hw=ws.find(w=>w.type==='surah_header');
     if(hw)return `<div class="sb">${SBSVG}<span class="qn" style="font-family:'${hw.font}'">${hw.char}</span></div>`;
@@ -439,7 +448,7 @@ function qbody1(){const p=st.qp,pg=Q.pages[p],ch=[...Q.chapters].filter(c=>c[3]<
   for(let ln=1;ln<=15;ln++){const L=lines[ln];if(L){const it=L.slice(1);h+=`<div class="ln${it.filter(x=>typeof x==='string').length<3?' c':''}">${it.map(x=>typeof x==='number'?`<s>${arn(x)}</s>`:`<span>${x}</span>`).join('')}</div>`}else if(hd[ln]!==undefined)h+=`<div class="ban">سُورَةُ ${hd[ln]}</div>`;else if(bs[ln])h+=`<div class="bsm">${Q.basmala}</div>`}
   return `<div class="hd"><span>${ch?'سورة '+ch[1]:''}</span><span>الجزء ${arn(juz)}</span></div><div id="pg">${h}</div><div class="pf">${arn(p)}</div>`}
 function fit(){const m=document.getElementById('mp'),g=document.getElementById('pg'),fz=m&&m.querySelector('.fancy');if(!m)return;
-  if(g){m.style.setProperty('--fs','24px');g.classList.add('meas');let mx=0;g.querySelectorAll('.ln:not(.c)').forEach(l=>mx=Math.max(mx,l.offsetWidth));g.classList.remove('meas');if(mx>0){const r=(g.clientWidth-16)/mx;m.style.setProperty('--fs',Math.min(32,24*Math.min(1.35,r*.985))+'px')}}
+  if(g){m.style.setProperty('--fs','24px');g.classList.add('meas');let mx=0;g.querySelectorAll('.ln:not(.c)').forEach(l=>mx=Math.max(mx,l.offsetWidth));g.classList.remove('meas');if(mx>0){const r=(g.clientWidth-46)/mx;m.style.setProperty('--fs',Math.min(32,24*Math.min(1.35,r*.985))+'px')}}
   m.style.setProperty('--qs',st.qf);const W=(g||fz||m).clientWidth;
   if(fz){const L=[...fz.querySelectorAll('.txt .ln')],tx=fz.querySelector('.txt');fz.style.setProperty('--ffs','20px');let mx=0;L.forEach(l=>{l.style.width='max-content';mx=Math.max(mx,l.offsetWidth);l.style.width=''});const fw=mx>0?20*(W*.6)/mx:30,fh=tx&&L.length?tx.clientHeight/(L.length*1.6):30;fz.style.setProperty('--ffs',Math.max(11,Math.min(30,fw,fh))+'px')}
   m.querySelectorAll('.qn').forEach(e=>{e.style.fontSize='30px';const w=e.getBoundingClientRect().width,t=W*(fz?.22:.21);if(w>0)e.style.fontSize=Math.min(40,30*t/w)+'px'});
@@ -453,7 +462,8 @@ function qfont(p){if(p<1||p>604||FL[p])return;FL[p]=1;const n=String(p).padStart
 let FSN=0,_qm=0;
 function qmisc(){if(_qm)return;_qm=1;const f=new FontFace('surahnames','url(https://verses.quran.foundation/fonts/quran/surah-names/v1/sura_names.woff2) format("woff2")');f.display='block';f.load().then(()=>{document.fonts.add(f);FSN=1;if(st.tab==='quran'&&!st.sub)qfill()}).catch(()=>{})}
 const pad3=n=>String(n).padStart(3,'0');
-const rubLabel=r=>{const k=r%4,t=(k===1?'الحزب':k===2?'ربع الحزب':k===3?'نصف الحزب':'ثلاثة أرباع الحزب')+' '+arn(Math.ceil(r/4));const i=t.indexOf(' ');return t.slice(0,i)+'<br>'+t.slice(i+1)};
+const rubLabel0=r=>{const k=r%4,t=(k===1?'الحزب':k===2?'ربع الحزب':k===3?'نصف الحزب':'ثلاثة أرباع الحزب')+' '+arn(Math.ceil(r/4));const i=t.indexOf(' ');return t.slice(0,i)+'<br>'+t.slice(i+1)};
+const rubLabel=r=>{const k=r%4,n=arn(Math.ceil(r/4));return k===1?'الحزب<br>'+n:k===2?'ربع<br>الحزب '+n:k===3?'نصف<br>الحزب '+n:'¾<br>الحزب '+n};
 const RUBSVG='<svg viewBox="0 0 20 20"><path d="M10 0.5l2.2 5.5-2.2 3.2-2.2-3.2z" fill="#c9a24d"/><path d="M2 12.5c4-6.500 12-6.500 16 0-4 6.500-12 6.500-16 0z" fill="#86b08f" stroke="#c9a24d" stroke-width="1"/><circle cx="10" cy="12.5" r="2" fill="#f5f0e1"/></svg>';
 const SBSVG='<svg viewBox="0 0 360 56" preserveAspectRatio="none"><rect x="1" y="1" width="358" height="54" fill="#d9bf66" stroke="#b8963a" stroke-width="1.5"/><rect x="5" y="5" width="350" height="46" fill="none" stroke="#fff4c4" stroke-width="1"/><g fill="#86ac8a" stroke="#b8963a" stroke-width=".8"><path d="M14 28c10-16 24-16 34 0-10 16-24 16-34 0zM58 28c8-10 18-10 26 0-8 10-18 10-26 0zM312 28c-10-16-24-16-34 0 10 16 24 16 34 0zM302 28c-8-10-18-10-26 0 8 10 18 10 26 0z"/></g><g fill="#f4ecd0"><circle cx="31" cy="28" r="4"/><circle cx="329" cy="28" r="4"/></g><rect x="82" y="7" width="196" height="42" rx="21" fill="#f7f1de" stroke="#b8963a" stroke-width="2"/></svg>';
 function surahName(c){return FSN?`<span class="sn">${pad3(c)}</span>`:`<span class="snf">سورة ${Q.chapters[c-1]?Q.chapters[c-1][1]:''}</span>`}
@@ -560,13 +570,13 @@ function grp(){const x=GR.find(v=>v[0]===st.sub.slice(2));return `${bar()}<butto
 function more(){const T=[['about','عن الجمعية','<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'],['tasbih','المسبحة','<circle cx="12" cy="12" r="3"/><circle cx="12" cy="4.5" r="1.6"/><circle cx="12" cy="19.5" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/>'],['qibla','اتجاه القبلة','<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>']];
   return `${bar()}<h1>المزيد</h1><p class="sub">أدوات إضافية</p><div class="g">${T.map(x=>`<button class="gc" style="--cc:var(--hi);--ic:var(--gold)" data-a="sub" data-v="${x[0]}"><span class="ic">${svg(x[2])}</span><b>${x[1]}</b></button>`).join('')}<a class="gc" style="--cc:var(--hi);--ic:var(--gold);text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AC%D8%AF"><span class="ic">${svg('<path d="M5 20V11a7 7 0 0114 0v9M3 20h18M12 4V2"/>')}</span><b>أقرب مسجد</b><small>يفتح الخرائط</small></a><button class="gc" style="--cc:var(--hi);--ic:var(--gold)" data-a="sheet" data-v="set"><span class="ic">${svg('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>')}</span><b>الإعدادات</b></button></div><p class="mut" style="margin-top:22px">بلا إعلانات · بلا تتبّع · بلا حسابات</p>`}
 
-const N=[['times','التقويم','<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>'],['quran','القرآن','<path d="M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/>'],['home','الرئيسية',''],['adhkar','الأذكار','<circle cx="12" cy="12" r="3"/><circle cx="12" cy="4.5" r="1.6"/><circle cx="12" cy="19.5" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/>'],['more','المزيد','<rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/>']];
+const N=[['times','التقويم','<rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M8 3v4M16 3v4M4 10h16M8 14h.01M12 14h.01M16 14h.01"/>'],['quran','القرآن','<path d="M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/>'],['qibla','القبلة','<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',1],['home','الرئيسية',''],['adhkar','الأذكار','<circle cx="12" cy="12" r="3"/><circle cx="12" cy="4.5" r="1.6"/><circle cx="12" cy="19.5" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/>'],['about','الجمعية','<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',1],['more','المزيد','<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>']];
 let NAVF=true;
 function render(){const a=document.getElementById('app');
   if(!window.adhan){a.innerHTML='<p class="mut" style="margin-top:80px">تعذّر تحميل مكتبة الحساب. تحقق من الاتصال ثم أعد التحميل.</p>';return}
   const sub=st.sub;a.className=NAVF?'in':'';NAVF=false;a.innerHTML=sub==='about'?about():sub==='qibla'?qibla():sub==='tasbih'?tasbih():sub&&sub[0]==='g'?grp():({home,times,quran,adhkar,more})[st.tab]();
   if(st.sub==='tasbih')misInit();if(st.sub==='qibla'&&!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'))startCompass();document.getElementById('sh').innerHTML=(!st.ob?onboard():'')+(st.sheet==='qi'&&Q?qsheet():st.sheet==='set'?setsheet():st.sheet?lsheet():'');if(st.tab==='quran'&&!st.sub&&Q)qfill();
-  document.getElementById('nav').innerHTML=N.map(t=>t[0]==='home'?`<button class="home ${st.tab==='home'&&!sub?'on':''}" data-a="tab" data-v="home"><span class="mk eye"><img src="${EYEIMG}" alt=""></span>${t[1]}</button>`:`<button class="${st.tab===t[0]&&!sub?'on':''}" data-a="tab" data-v="${t[0]}">${svg(t[2])}${t[1]}</button>`).join('');
+  document.getElementById('nav').innerHTML=N.map(t=>t[0]==='home'?`<button class="home ${st.tab==='home'&&!sub?'on':''}" data-a="tab" data-v="home"><span class="mk eye"><img src="${EYEIMG}" alt=""></span>${t[1]}</button>`:`<button class="${t[3]?(sub===t[0]?'on':''):(st.tab===t[0]&&!sub?'on':'')}" data-a="${t[3]?'sub':'tab'}" data-v="${t[0]}">${svg(t[2])}${t[1]}</button>`).join('');
   tick()}
 function tick(){tick0();tick2()}
 function tick0(){const e=document.getElementById('cd'),l=document.getElementById('nl');if(!window.adhan||(!e&&!l))return;const {now,nx}=calc(),d=nx[2]-now;
@@ -669,11 +679,11 @@ function times(){const c=calc(),{now}=c,dd=civil(st.doff),t=day(dd),nx=c.nx;let 
   return `${bar()}<h1>المواقيت</h1><p class="sub">${hij(now)} · ${PN()}${st.loc.tz!==Intl.DateTimeFormat().resolvedOptions().timeZone?' · بتوقيت المدينة':''}</p><div style="display:flex;justify-content:space-between;align-items:center"><span class="hb">${svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<span id="nl">${nx[1]} بعد ${left(nx[2]-now)}</span></span><span class="chip" style="color:var(--gold);border-color:var(--line);background:var(--hi)">${st.method}</span></div>
   <div class="seg"><button class="${st.seg==='d'?'on':''}" data-a="seg" data-v="d">اليوم</button><button class="${st.seg==='m'?'on':''}" data-a="seg" data-v="m">الشهر</button><button class="${st.seg==='h'?'on':''}" data-a="seg" data-v="h">التقويم الهجري</button></div>${body}`}
 function tasbih(){const k=st.td,gl=DHK[k][1],n=st.tc[k]||0,tot=Object.values(st.tc).reduce((a,b)=>a+b,0),shown=n&&n%gl===0?gl:n%gl;
-  return `${bar()}<button class="back" data-a="sub" data-v="">‹ رجوع</button><h1>المسبحة</h1><p class="sub" id="tsub">الإجمالي ${tot} · الجولات ${Math.floor(n/gl)}</p>
-  <div class="dks">${DHK.map((d,i)=>`<button class="${i===k?'on':''}" data-a="tdk" data-v="${i}">${d[0]}</button>`).join('')}</div><div class="dkt">${DHK[k][0]}</div>
-  <div class="mis" data-a="mtap"><svg id="msv" viewBox="0 0 320 440"></svg><div class="mcn" id="mcn"><b>${shown}</b><small>الهدف ${gl}</small></div></div>
-  <div class="sws" style="justify-content:center;margin-top:14px">${Object.keys(MATS).map(m=>`<button class="swc ${st.mat===m?'on':''}" data-a="mat" data-v="${m}" style="--c1:${MATS[m].b};--c2:${MATS[m].l}"><i></i>${MATS[m].n}</button>`).join('')}</div>
-  <p class="mut">اضغط على المسبحة لتمرير خرزة</p><div style="text-align:center;margin-top:6px"><button class="cp" data-a="treset">تصفير هذا الذكر</button></div>`}
+  return `${bar()}<div class="th"><button class="back" data-a="sub" data-v="">‹ رجوع</button><b>المسبحة</b><small id="tsub">الإجمالي ${tot} · الجولات ${Math.floor(n/gl)}</small></div>
+  <div class="dks sm">${DHK.map((d,i)=>`<button class="${i===k?'on':''}" data-a="tdk" data-v="${i}">${d[0]}</button>`).join('')}</div><div class="dkt sm">${DHK[k][0]}</div>
+  <div class="mis sm" data-a="mtap"><svg id="msv" viewBox="0 0 320 440"></svg><div class="mcn" id="mcn"><b>${shown}</b><small>الهدف ${gl}</small></div></div>
+  <div class="sws sm">${Object.keys(MATS).map(m=>`<button class="swc ${st.mat===m?'on':''}" data-a="mat" data-v="${m}" style="--c1:${MATS[m].b};--c2:${MATS[m].l}"><i></i>${MATS[m].n}</button>`).join('')}</div>
+  <div class="tfoot"><span>اضغط على المسبحة لتمرير خرزة</span><button class="cp" data-a="treset">تصفير</button></div>`}
 const MATS={eb:{n:'آبنوس',l:'#7a706a',b:'#221e1c',d:'#050404'},am:{n:'عنبر',l:'#ffe2a6',b:'#d68a1a',d:'#6a3604'},em:{n:'زمرد',l:'#92f2c8',b:'#16895c',d:'#052e1e'},pr:{n:'لؤلؤ',l:'#ffffff',b:'#efe8dc',d:'#a39c8d'},wd:{n:'كوكا',l:'#ebc08c',b:'#a8713a',d:'#52320f'}};
 const GOLD={l:'#fff4bd',b:'#d9ac3c',d:'#7d5a10'},MIS={N:33,cur:0,tar:0,raf:0,P:null,L:0};
 const mgrad=(id,m)=>`<radialGradient id="${id}" cx=".34" cy=".28" r=".9"><stop offset="0" stop-color="${m.l}"/><stop offset=".5" stop-color="${m.b}"/><stop offset="1" stop-color="${m.d}"/></radialGradient>`;
