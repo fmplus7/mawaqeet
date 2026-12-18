@@ -2,6 +2,6 @@
 ===========================
 1) افتح الملف المضغوط في تطبيق «الملفات».
 2) github.com/fmplus7/mawaqeet ← Add file ← Upload files ← اختر كل الملفات ← Commit changes.
-3) Netlify ← Deploys ← Trigger deploy ← Clear cache and deploy site (ضروري لإعادة بناء المصحف).
+3) Netlify ← Deploys ← Trigger deploy ← Clear cache and deploy site (عند تغيير build-data.mjs).
 4) افتح الرابط في نافذة خاصة أول مرة.
 5) إن ظهر شريط أحمر أعلى الصفحة فصوّره وأرسله.

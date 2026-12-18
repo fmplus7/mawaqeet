@@ -134,11 +134,18 @@ export async function copyStatic() {
   console.log('✅ ملفات الموقع');
 }
 
+export async function emitFunction() {
+  if (!existsSync('salla-function.mjs')) return;
+  await mkdir('netlify/functions', { recursive: true });
+  await copyFile('salla-function.mjs', 'netlify/functions/projects.mjs');
+  console.log('✅ دالة مشاريع سلة');
+}
+
 async function main() {
   const t = process.argv[2];
   await mkdir(`${OUT}/data`, { recursive: true }); await mkdir(`${OUT}/fonts`, { recursive: true }); await mkdir(`${OUT}/vendor`, { recursive: true });
   const flat = !existsSync('www'), safe = async (f) => { try { await f(); } catch (e) { if (!flat) throw e; console.warn('⚠️ تخطّيت جزءاً:', e.message); } };
-  if (flat) await copyStatic();
+  if (flat) { await emitFunction(); await copyStatic(); }
   if (!t || t === 'assets') await copyAssets();
   console.log('محتويات مجلد', OUT, ':'); for (const d of ['', '/data', '/fonts', '/vendor']) { try { console.log(' ', d || '/', (await import('node:fs')).readdirSync(OUT + d).join(' ')); } catch {} }
   if (!t || t === 'cities') await safe(buildCities);
