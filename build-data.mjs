@@ -139,6 +139,10 @@ export async function emitFunction() {
   await mkdir('netlify/functions', { recursive: true });
   await copyFile('salla-function.mjs', 'netlify/functions/projects.mjs');
   console.log('✅ دالة مشاريع سلة');
+  if (existsSync('salla-webhook.mjs')) {
+    await copyFile('salla-webhook.mjs', 'netlify/functions/salla-webhook.mjs');
+    console.log('✅ دالة استقبال تفويض سلة');
+  }
 }
 
 async function main() {
