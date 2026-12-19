@@ -28,11 +28,12 @@ export default async (request) => {
 
   const strategy = request.headers.get('x-salla-security-strategy');
   const authorization = request.headers.get('authorization') || '';
+  const suppliedToken = authorization.replace(/^Bearer\\s+/i, '').trim();
 
   if (strategy && strategy.toLowerCase() !== 'token') {
     return json({ ok: false, error: 'unsupported_security_strategy' }, 401);
   }
-  if (!safeEqual(authorization, secret)) {
+  if (!safeEqual(suppliedToken, secret)) {
     return json({ ok: false, error: 'unauthorized' }, 401);
   }
 
