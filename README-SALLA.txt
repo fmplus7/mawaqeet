@@ -1,23 +1,44 @@
 ربط فرص التبرع من متجر الجمعية على سلة
 ========================================
-الصفحة (المشاريع) تقرأ من الدالة /api/projects التي تعمل على Netlify وتجلب المنتجات من متجر store.tec.org.sa.
-المفتاح السري لا يوضع في التطبيق ولا في GitHub ولا يُرسل في أي محادثة؛ يوضع فقط في إعدادات Netlify.
 
-1) Netlify ← Site configuration ← Environment variables ← Add a variable، أضف:
-   SALLA_CLIENT_ID       = الرمز التعريفي للتطبيق
-   SALLA_CLIENT_SECRET   = المفتاح السري
-   SALLA_ACCESS_TOKEN    = رمز الوصول (Access Token)
-   SALLA_REFRESH_TOKEN   = رمز التجديد (Refresh Token)
-   (اختياري) SALLA_STORE_ID = 486941948
+الموقع المنشور: https://monumental-selkie-6e9873.netlify.app/
+واجهة عرض فرص التبرع: /api/projects
+عنوان استقبال تفويض سلة: https://monumental-selkie-6e9873.netlify.app/api/salla-webhook
 
-2) الحصول على الرمزين Access/Refresh: من بوابة الشركاء في سلة (تطبيقك الخاص) بعد تفويض المتجر
-   ثم اتباع توثيق سلة: https://docs.salla.dev  (OAuth 2.0). صلاحية رمز الوصول محدودة،
-   والدالة تجدّده تلقائياً وتحفظ الرموز الجديدة في Netlify Blobs.
+آلية الربط
+----------
+عند تفويض التطبيق في سلة، يرسل حدث app.store.authorize إلى رابط الاستقبال.
+يحتوي الحدث على data.access_token و data.refresh_token. تستقبل الدالة الرمزين
+وتحفظهما في Netlify Blobs على الخادم، ولا ترسلهما إلى المتصفح أو تسجلهما في GitHub.
 
-3) بعد إضافة المتغيرات: Netlify ← Deploys ← Trigger deploy ← Clear cache and deploy site.
+إعدادات Netlify
+---------------
+في Netlify افتح Site configuration ← Environment variables وأضف:
 
-4) للتأكد: افتح  https://رابط-موقعك/api/projects  فيظهر JSON فيه "ok": true وقائمة items.
+SALLA_CLIENT_ID       = معرّف التطبيق من بوابة شركاء سلة
+SALLA_CLIENT_SECRET   = سر التطبيق من بوابة شركاء سلة
+SALLA_WEBHOOK_SECRET  = نفس قيمة سر التحقق/Token المضبوطة في إعدادات تنبيهات التطبيق بسلة
+SALLA_STORE_ID        = 486941948  (اختياري، القيمة الافتراضية لهذا المتجر)
 
-5) بدون مفاتيح: تحاول الدالة قراءة واجهة المتجر العامة؛ وإن لم تنجح تظهر أزرار متجر التبرعات وطلب المساعدة فقط.
+لا تضع أي قيمة سرية في ملفات GitHub أو في التطبيق أو في المحادثات.
+لا تحتاج إلى إدخال SALLA_ACCESS_TOKEN أو SALLA_REFRESH_TOKEN يدوياً بعد نجاح
+حدث التفويض؛ تحفظ الدالة الرموز تلقائياً. ويستخدم SALLA_CLIENT_ID و
+SALLA_CLIENT_SECRET عند تجديد رمز الوصول.
 
-ملاحظة: الدالة مكتوبة وفق توثيق سلة لكنها غير مجرَّبة على متجركم، فأرسل لي نتيجة /api/projects إن ظهر خطأ.
+إعداد سلة
+---------
+في إعدادات التطبيق لدى شركاء سلة، اجعل رابط استقبال التنبيهات:
+https://monumental-selkie-6e9873.netlify.app/api/salla-webhook
+
+اترك استراتيجية الحماية Token كما هي. يجب أن يصل طلب التفويض مع ترويسة
+Authorization التي تحمل قيمة Token نفسها، ويمكن أن تكون بصيغة Bearer.
+لا ترسل قيمة Token إلى أي شخص.
+
+النشر والتحقق
+-------------
+بعد إضافة متغيرات البيئة أو تعديلها، أعد نشر الموقع من Netlify.
+اختبر واجهة المنتجات بفتح:
+https://monumental-selkie-6e9873.netlify.app/api/projects
+
+بعد تفويض التطبيق في سلة، يجب أن تستقبل الدالة الحدث وتحفظ الرموز.
+الفتح المباشر لرابط webhook في المتصفح ليس اختباراً صالحاً لأنه يقبل POST فقط.
