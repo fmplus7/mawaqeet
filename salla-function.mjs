@@ -2,7 +2,7 @@
 // متغيرات البيئة (Netlify ← Site configuration ← Environment variables):
 //   SALLA_CLIENT_ID, SALLA_CLIENT_SECRET, SALLA_ACCESS_TOKEN, SALLA_REFRESH_TOKEN   (للحصول على بيانات التبرع الكاملة)
 //   SALLA_STORE_ID  (اختياري، الافتراضي 486941948 لمتجر store.tec.org.sa)
-const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type' } });
+const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
 const strip = h => String(h || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const num = v => (v && typeof v === 'object' ? v.amount : v);
 function norm(p) {
