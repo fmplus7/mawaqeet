@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:ios": "node build-ios.mjs",
     "ios:add": "cap add ios",
     "ios:sync": "cap sync ios",
     "ios:open": "cap open ios"
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^9.0.1",
+    "esbuild": "^0.27.3",
     "typescript": "^5.9.3"
   }
 }
