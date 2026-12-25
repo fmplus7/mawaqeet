@@ -1,14 +1,20 @@
 {
- "name": "mawaqeet-web",
- "version": "1.0.0",
- "private": true,
- "type": "module",
- "scripts": {
-  "build": "node build-data.mjs"
- },
- "dependencies": {
-  "@fontsource/cairo": "^5.0.0",
-  "adhan": "^4.4.3",
-  "@netlify/blobs": "latest"
- }
+  "name": "mawaqeet-ios",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ios:add": "cap add ios",
+    "ios:sync": "cap sync ios",
+    "ios:open": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.0.1",
+    "@capacitor/ios": "^9.0.1",
+    "@capacitor/local-notifications": "^9.0.1",
+    "@capacitor/geolocation": "^9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.1"
+  }
 }
