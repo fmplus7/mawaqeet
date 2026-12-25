@@ -1,0 +1,43 @@
+name: Build Mawaqeet iOS
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'www/**'
+      - 'package.json'
+      - 'capacitor.config.ts'
+      - '.github/workflows/ios-build.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install
+      - name: Generate iOS project
+        run: |
+          npx cap add ios
+          npx cap sync ios
+      - name: Configure app
+        run: |
+          plutil -insert NSLocationWhenInUseUsageDescription -string "يستخدم التطبيق موقعك لحساب مواقيت الصلاة للمدينة المحددة تلقائياً." ios/App/App/Info.plist || true
+          plutil -insert CFBundleDisplayName -string "مواقيت" ios/App/App/Info.plist || true
+      - name: Build unsigned archive
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -archivePath build/Mawaqeet.xcarchive archive CODE_SIGNING_ALLOWED=NO
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/Mawaqeet.xcarchive/Products/Applications/App.app build/Payload/App.app
+          cd build && zip -qry Mawaqeet-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mawaqeet-iOS-unsigned-IPA
+          path: build/Mawaqeet-unsigned.ipa
+          retention-days: 7
