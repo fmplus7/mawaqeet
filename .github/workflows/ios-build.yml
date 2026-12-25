@@ -27,6 +27,35 @@ jobs:
         run: |
           npx cap add ios
           npx cap sync ios
+      - name: Install the exact app icon from main
+        run: |
+          git fetch origin main --depth=1
+          git show FETCH_HEAD:icon2027.png > icon2027.png
+          mkdir -p ios/App/App/Assets.xcassets/AppIcon.appiconset
+          sips -g pixelWidth -g pixelHeight icon2027.png
+          WIDTH=$(sips -g pixelWidth icon2027.png | awk '/pixelWidth/ {print $2}')
+          HEIGHT=$(sips -g pixelHeight icon2027.png | awk '/pixelHeight/ {print $2}')
+          if [ "$WIDTH" != "$HEIGHT" ]; then
+            echo "icon2027.png must be square; found ${WIDTH}x${HEIGHT}"
+            exit 1
+          fi
+          sips -s format png -z 1024 1024 icon2027.png --out ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
+          cat > ios/App/App/Assets.xcassets/AppIcon.appiconset/Contents.json <<'JSON'
+          {
+            "images" : [
+              {
+                "filename" : "AppIcon-1024.png",
+                "idiom" : "universal",
+                "platform" : "ios",
+                "size" : "1024x1024"
+              }
+            ],
+            "info" : {
+              "author" : "xcode",
+              "version" : 1
+            }
+          }
+          JSON
       - name: Configure app
         run: |
           plutil -insert NSLocationWhenInUseUsageDescription -string "يستخدم التطبيق موقعك لحساب مواقيت الصلاة للمدينة المحددة تلقائياً." ios/App/App/Info.plist || true
