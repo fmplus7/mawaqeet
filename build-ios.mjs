@@ -8,7 +8,7 @@ const webOutput = path.join(root, 'dist');
 
 const htmlPath = path.join(webSource, 'index.html');
 const html = await readFile(htmlPath, 'utf8');
-const match = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
+const match = html.match(/<script type="module">([\s\S]*?)<\/script>/);
 
 if (!match) {
   throw new Error('لم يتم العثور على وحدة JavaScript الرئيسية داخل www/index.html');
@@ -16,7 +16,6 @@ if (!match) {
 
 await rm(webOutput, { recursive: true, force: true });
 await cp(webSource, webOutput, { recursive: true });
-await mkdir(webOutput, { recursive: true });
 
 const bundled = await build({
   stdin: {
