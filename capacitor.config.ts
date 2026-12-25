@@ -3,7 +3,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 const config: CapacitorConfig = {
   appId: 'com.mawaqeet.app',
   appName: 'مواقيت',
-  webDir: 'www',
+  webDir: 'dist',
   bundledWebRuntime: false,
   ios: {
     contentInset: 'automatic',
