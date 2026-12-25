@@ -5,6 +5,7 @@ on:
     paths:
       - 'www/**'
       - 'package.json'
+      - 'build-ios.mjs'
       - 'capacitor.config.ts'
       - '.github/workflows/ios-build.yml'
 permissions:
@@ -20,6 +21,8 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: npm install
+      - name: Bundle web application for iOS
+        run: npm run build:ios
       - name: Generate iOS project
         run: |
           npx cap add ios
